@@ -60,6 +60,10 @@
     ? window.matchMedia("(prefers-reduced-motion: reduce)")
     : { matches: false };
 
+  const coarsePointerQuery = window.matchMedia
+    ? window.matchMedia("(pointer: coarse)")
+    : { matches: false };
+
   // =========================================================
   // MANIFEST LOADING (supports both file:// and http(s)://)
   // =========================================================
@@ -746,7 +750,9 @@
       bookStage.setAttribute("tabindex", "0");
       btnNext.disabled = false;
       btnNextLabel.textContent = state.pageIndex === totalPages - 1 ? "이야기 끝" : "다음";
-      readerHint.innerHTML = `클릭 또는 <kbd>Space</kbd> 로 다음 페이지`;
+      readerHint.innerHTML = coarsePointerQuery.matches
+        ? `화면을 터치하거나 좌우로 밀어 넘기세요`
+        : `클릭 또는 <kbd>Space</kbd> 로 다음 페이지`;
     }
 
     btnPrev.disabled = state.pageIndex <= 0;
@@ -985,16 +991,21 @@
   // EVENT LISTENERS (MOUSE CLICK, HOVER PEEK, SPACEBAR, TOUCH)
   // =========================================================
 
-  // Mouse click anywhere on the book page turns to the next page
+  // Track recent swipe so a touch swipe never double-triggers a synthetic click
+  let lastSwipeAt = 0;
+
+  // Mouse click / tap anywhere on the book page turns to the next page
   bookStage.addEventListener("click", (e) => {
+    if (performance.now() - lastSwipeAt < 350) return;
     if (!state.currentStory) return;
     if (isEndingIndex(state.pageIndex)) return;
     if (e.target.closest("button")) return;
     nextPage();
   });
 
-  // Gentle real-paper corner peek when hovering near the bottom-right corner
+  // Gentle real-paper corner peek when hovering near the bottom-right corner (desktop/mouse only)
   bookStage.addEventListener("mousemove", (e) => {
+    if (coarsePointerQuery.matches) return;
     if (!state.currentStory || state.isTurning || isEndingIndex(state.pageIndex)) return;
     const rect = bookStage.getBoundingClientRect();
     const relX = (e.clientX - rect.left) / rect.width;
@@ -1066,6 +1077,7 @@
       touchStartY = null;
 
       if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        lastSwipeAt = performance.now();
         if (dx < 0) {
           nextPage();
         } else {

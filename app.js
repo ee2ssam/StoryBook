@@ -693,6 +693,7 @@
 
     libraryView.classList.add("hidden");
     readerView.classList.remove("hidden");
+    window.scrollTo(0, 0);
 
     buildProgressDots(story);
     renderStaticPage(0);

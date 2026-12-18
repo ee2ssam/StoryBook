@@ -57,7 +57,11 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 44px 24px 56px;
+  padding:
+    calc(44px + env(safe-area-inset-top, 0px))
+    calc(24px + env(safe-area-inset-right, 0px))
+    calc(56px + env(safe-area-inset-bottom, 0px))
+    calc(24px + env(safe-area-inset-left, 0px));
   overflow-x: hidden;
   background:
     radial-gradient(circle at 18% 12%, rgba(255, 220, 165, 0.45), transparent 42%),
@@ -145,7 +149,7 @@ body {
 .story-grid {
   width: 100%;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 420px));
+  grid-template-columns: repeat(auto-fit, minmax(280px, 400px));
   justify-content: center;
   gap: 28px;
 }
@@ -327,7 +331,9 @@ body {
     linear-gradient(180deg, var(--reader-bg-top) 0%, var(--reader-bg-bottom) 100%);
   user-select: none;
   padding-top: env(safe-area-inset-top, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
 }
 
 .reader-topbar {
@@ -986,15 +992,114 @@ body {
   }
 }
 
-/* Mobile landscape optimization: maximize 16:9 book size on short screens */
+@media (max-width: 560px) {
+  .story-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+/* Mobile landscape optimization: compact bookshelf & maximized 16:9 book stage */
 @media (max-height: 500px) and (orientation: landscape) {
+  /* Compact landscape Home / Story Selection so story cards sit right above the fold */
+  .library-view {
+    padding:
+      calc(14px + env(safe-area-inset-top, 0px))
+      calc(20px + env(safe-area-inset-right, 0px))
+      calc(20px + env(safe-area-inset-bottom, 0px))
+      calc(20px + env(safe-area-inset-left, 0px));
+  }
+
+  .library-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px 14px;
+    margin-bottom: 14px;
+  }
+
+  .brand-badge {
+    width: 40px;
+    height: 40px;
+    border-radius: 13px;
+    margin-bottom: 0;
+  }
+
+  .brand-badge svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .library-title {
+    font-size: 1.55rem;
+  }
+
+  .library-subtitle {
+    display: none;
+  }
+
+  .library-meta {
+    margin-top: 0;
+  }
+
+  .count-pill {
+    padding: 4px 12px;
+    font-size: 0.82rem;
+  }
+
+  .story-grid {
+    grid-template-columns: repeat(auto-fit, minmax(230px, 320px));
+    gap: 16px;
+  }
+
+  .story-card {
+    padding: 10px 10px 12px;
+    border-radius: 16px;
+  }
+
+  .story-cover-wrap {
+    border-radius: 10px;
+  }
+
+  .story-card-body {
+    padding: 10px 4px 0;
+    gap: 8px;
+  }
+
+  .story-card-title {
+    font-size: 1.12rem;
+  }
+
+  .story-card-pages {
+    margin-top: 2px;
+    font-size: 0.82rem;
+  }
+
+  .story-open-pill {
+    padding: 6px 12px;
+    font-size: 0.86rem;
+  }
+
+  .library-footer {
+    margin-top: 16px;
+    font-size: 0.82rem;
+  }
+
+  /* Compact landscape Reader with safe clearance around the 16:9 book */
   .reader-topbar {
     padding: 6px 16px 2px;
   }
 
   .topbar-btn {
-    padding: 5px 12px;
+    width: auto;
+    height: 32px;
+    padding: 0 12px;
     font-size: 0.85rem;
+  }
+
+  .topbar-btn span {
+    display: inline;
   }
 
   .reader-story-title {
@@ -1012,17 +1117,17 @@ body {
   }
 
   .reader-stage-wrap {
-    padding: 4px 18px;
+    padding: 4px 18px 8px;
   }
 
   .book-shell {
-    width: min(88vw, calc((100dvh - 96px) * var(--book-aspect)));
+    width: min(86vw, calc((100dvh - 106px) * var(--book-aspect)));
   }
 
   .reader-bottombar {
     grid-template-columns: 1fr auto 1fr;
     grid-template-rows: auto;
-    padding: 2px 16px 8px;
+    padding: 4px 16px 8px;
     gap: 10px;
   }
 

@@ -1,0 +1,19 @@
+# Office temporary lock files
+~$*.pptx
+~$*.ppt
+
+# OS & editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python cache
+__pycache__/
+*.py[cod]
+.venv/
+
+# Vercel local folder
+.vercel/
+
+# Node dependencies (if ever added)
+node_modules/

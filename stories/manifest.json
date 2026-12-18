@@ -1,0 +1,48 @@
+{
+  "generatedAt": "2026-12-18T13:07:22.199660+00:00",
+  "sourceFolder": "StoryPPT",
+  "storyCount": 2,
+  "stories": [
+    {
+      "id": "story_18afa85aa0",
+      "title": "그림자",
+      "sourceFile": "그림자.pptx",
+      "pageCount": 9,
+      "aspectRatio": 1.777778,
+      "mode": "direct-image",
+      "cover": "stories/story_18afa85aa0/page_001.png",
+      "pages": [
+        "stories/story_18afa85aa0/page_001.png",
+        "stories/story_18afa85aa0/page_002.png",
+        "stories/story_18afa85aa0/page_003.png",
+        "stories/story_18afa85aa0/page_004.png",
+        "stories/story_18afa85aa0/page_005.png",
+        "stories/story_18afa85aa0/page_006.png",
+        "stories/story_18afa85aa0/page_007.png",
+        "stories/story_18afa85aa0/page_008.png",
+        "stories/story_18afa85aa0/page_009.png"
+      ]
+    },
+    {
+      "id": "story_5589282d8a",
+      "title": "멍멍 개, 따각 따각 게",
+      "sourceFile": "멍멍 개, 따각 따각 게.pptx",
+      "pageCount": 10,
+      "aspectRatio": 1.777778,
+      "mode": "direct-image",
+      "cover": "stories/story_5589282d8a/page_001.png",
+      "pages": [
+        "stories/story_5589282d8a/page_001.png",
+        "stories/story_5589282d8a/page_002.png",
+        "stories/story_5589282d8a/page_003.png",
+        "stories/story_5589282d8a/page_004.png",
+        "stories/story_5589282d8a/page_005.png",
+        "stories/story_5589282d8a/page_006.png",
+        "stories/story_5589282d8a/page_007.png",
+        "stories/story_5589282d8a/page_008.png",
+        "stories/story_5589282d8a/page_009.png",
+        "stories/story_5589282d8a/page_010.png"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+# Exclude raw source PPTX files, local scripts, and agent config from Vercel deployment
+StoryPPT/
+scripts/
+.agents/
+.git/
+.gitignore
+README.md

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>우리 동화책방</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- View 1: Story Selection (Bookshelf) -->
+  <main id="library-view" class="view library-view" aria-label="이야기 선택">
+    <div class="library-backdrop" aria-hidden="true"></div>
+
+    <header class="library-header">
+      <div class="brand-badge" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="38" height="38" fill="none">
+          <path d="M6 12C6 9.8 7.8 8 10 8H21C22.7 8 24 9.3 24 11V39C24 37.3 22.7 36 21 36H10C7.8 36 6 34.2 6 32V12Z" fill="#FFF7E6" stroke="#C97B36" stroke-width="2.6" stroke-linejoin="round"/>
+          <path d="M42 12C42 9.8 40.2 8 38 8H27C25.3 8 24 9.3 24 11V39C24 37.3 25.3 36 27 36H38C40.2 36 42 34.2 42 32V12Z" fill="#FFFDF8" stroke="#C97B36" stroke-width="2.6" stroke-linejoin="round"/>
+          <path d="M12 16H19M12 22H19M29 16H36M29 22H36" stroke="#E0A15A" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h1 class="library-title">우리 동화책방</h1>
+      <p class="library-subtitle">읽고 싶은 동화책을 골라 눌러 보세요</p>
+      <div class="library-meta">
+        <span id="story-count-pill" class="count-pill">이야기 불러오는 중...</span>
+      </div>
+    </header>
+
+    <section class="bookshelf-section">
+      <div id="story-grid" class="story-grid" role="list"></div>
+
+      <div id="empty-state" class="empty-state hidden">
+        <div class="empty-icon" aria-hidden="true">📚</div>
+        <h2>아직 등록된 동화책이 없어요</h2>
+        <p><code>StoryPPT</code> 폴더에 PPT(.pptx) 파일을 넣고 변환 스크립트를 실행해 주세요.</p>
+      </div>
+    </section>
+
+    <footer class="library-footer">
+      <p>동화책을 펼친 뒤 <strong>마우스 클릭</strong> 또는 <strong>스페이스바</strong>로 다음 페이지를 넘길 수 있어요.</p>
+    </footer>
+  </main>
+
+  <!-- View 2: Storybook Reader -->
+  <section id="reader-view" class="view reader-view hidden" aria-label="동화책 보기">
+    <header class="reader-topbar">
+      <button id="btn-back-library" class="topbar-btn" type="button" aria-label="이야기 선택으로 돌아가기">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 18l-6-6 6-6"/>
+        </svg>
+        <span>이야기 고르기</span>
+      </button>
+
+      <div class="reader-title-group">
+        <h2 id="reader-story-title" class="reader-story-title"></h2>
+      </div>
+
+      <div class="reader-actions">
+        <span id="page-counter" class="page-counter" aria-live="polite">1 / 1</span>
+        <button id="btn-sound" class="icon-btn" type="button" title="책 넘기는 소리 켜기/끄기" aria-pressed="true">
+          <svg id="icon-sound-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          </svg>
+          <svg id="icon-sound-off" class="hidden" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <line x1="23" y1="9" x2="17" y2="15"/>
+            <line x1="17" y1="9" x2="23" y2="15"/>
+          </svg>
+        </button>
+        <button id="btn-fullscreen" class="icon-btn" type="button" title="전체 화면">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="reader-stage-wrap">
+      <div id="book-shell" class="book-shell">
+        <!-- Decorative stacked pages edge -->
+        <div id="book-thickness" class="book-thickness" aria-hidden="true"></div>
+
+        <!-- Interactive Paper Page-Curl Stage -->
+        <div id="book-stage" class="book-stage" role="button" tabindex="0" aria-label="다음 페이지로 넘기기 (클릭 또는 스페이스바)">
+          <!-- Left binding spine accent -->
+          <div class="book-spine-shadow" aria-hidden="true"></div>
+
+          <!-- Underneath revealed layer (next page or ending spread) -->
+          <div id="page-under" class="page-layer page-under">
+            <div class="page-slot" id="under-slot"></div>
+          </div>
+
+          <!-- Active idle layer -->
+          <div id="page-current" class="page-layer page-current">
+            <div class="page-slot" id="current-slot"></div>
+          </div>
+
+          <!-- Real-time 60fps paper page-curl canvas (extends slightly beyond edges for natural paper lift) -->
+          <canvas id="curl-canvas" class="curl-canvas hidden" aria-hidden="true"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <footer class="reader-bottombar">
+      <button id="btn-prev" class="nav-btn" type="button">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 18l-6-6 6-6"/>
+        </svg>
+        <span>이전</span>
+      </button>
+
+      <div class="reader-progress-area">
+        <div id="progress-dots" class="progress-dots" role="tablist" aria-label="페이지 이동"></div>
+        <p id="reader-hint" class="reader-hint">클릭 또는 <kbd>Space</kbd> 로 다음 페이지</p>
+      </div>
+
+      <button id="btn-next" class="nav-btn nav-btn-primary" type="button">
+        <span id="btn-next-label">다음</span>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18l6-6-6-6"/>
+        </svg>
+      </button>
+    </footer>
+  </section>
+
+  <!-- Ending Spread Template (rendered inside the book after the last slide) -->
+  <template id="ending-spread-template">
+    <div class="ending-spread">
+      <div class="ending-inner">
+        <div class="ending-stars" aria-hidden="true">
+          <span>✦</span>
+          <span class="star-big">★</span>
+          <span>✦</span>
+        </div>
+        <div class="ending-cover-frame">
+          <img class="ending-cover-img" alt="" />
+        </div>
+        <p class="ending-kicker">이야기가 끝났어요!</p>
+        <h3 class="ending-title"></h3>
+        <p class="ending-desc">재미있게 보셨나요? 다음으로 무엇을 해볼까요?</p>
+        <div class="ending-buttons">
+          <button type="button" class="ending-btn ending-btn-primary" data-action="library">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+            </svg>
+            <span>다른 이야기 보러가기</span>
+          </button>
+          <button type="button" class="ending-btn ending-btn-secondary" data-action="replay">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="1 4 1 10 7 10"/>
+              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+            </svg>
+            <span>다시 보기</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <!-- Load manifest.js first so opening index.html via file:// works without a server -->
+  <script src="stories/manifest.js" charset="utf-8"></script>
+  <script src="app.js" charset="utf-8"></script>
+</body>
+</html>

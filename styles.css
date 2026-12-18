@@ -1049,11 +1049,15 @@ body {
   }
 
   .story-grid {
-    grid-template-columns: repeat(auto-fit, minmax(230px, 320px));
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    max-width: 720px;
     gap: 16px;
   }
 
   .story-card {
+    width: 100%;
+    max-width: 340px;
+    justify-self: center;
     padding: 10px 10px 12px;
     border-radius: 16px;
   }

@@ -236,7 +236,7 @@
 
     readerView.classList.add("hidden");
     libraryView.classList.remove("hidden");
-    document.title = "우리 동화책방";
+    document.title = "규천이 동화책방";
 
     if (window.location.hash) {
       history.replaceState(null, "", window.location.pathname + window.location.search);
@@ -685,7 +685,7 @@
     const aspect = story.aspectRatio || 16 / 9;
     bookShell.style.setProperty("--book-aspect", String(aspect));
     readerStoryTitle.textContent = story.title;
-    document.title = `${story.title} — 우리 동화책방`;
+    document.title = `${story.title} — 규천이 동화책방`;
 
     libraryView.classList.add("hidden");
     readerView.classList.remove("hidden");

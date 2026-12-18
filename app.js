@@ -15,6 +15,8 @@
     activeTurnTarget: null,
     soundEnabled: true,
     audioCtx: null,
+    isFullscreen: false,
+    nativeFullscreenActive: false,
     // Interactive corner hover peek state
     hoverTarget: 0,
     hoverCurrent: 0,
@@ -39,6 +41,8 @@
   const iconSoundOn = document.getElementById("icon-sound-on");
   const iconSoundOff = document.getElementById("icon-sound-off");
   const btnFullscreen = document.getElementById("btn-fullscreen");
+  const iconFsEnter = document.getElementById("icon-fs-enter");
+  const iconFsExit = document.getElementById("icon-fs-exit");
 
   const bookShell = document.getElementById("book-shell");
   const bookThickness = document.getElementById("book-thickness");
@@ -234,6 +238,9 @@
   }
 
   function showLibraryView() {
+    if (state.isFullscreen) {
+      exitFullscreenMode();
+    }
     cancelAllCurlActivity();
     state.currentStory = null;
     state.pageIndex = 0;
@@ -1048,7 +1055,10 @@
       e.preventDefault();
       prevPage();
     } else if (e.key === "Escape") {
-      if (!document.fullscreenElement) {
+      if (state.isFullscreen) {
+        e.preventDefault();
+        exitFullscreenMode();
+      } else if (!getNativeFullscreenElement()) {
         showLibraryView();
       }
     }
@@ -1110,15 +1120,93 @@
     iconSoundOff.classList.toggle("hidden", state.soundEnabled);
   });
 
-  btnFullscreen.addEventListener("click", async () => {
+  function getNativeFullscreenElement() {
+    return document.fullscreenElement || document.webkitFullscreenElement || null;
+  }
+
+  function applyFullscreenUI(active) {
+    state.isFullscreen = active;
+    readerView.classList.toggle("is-fullscreen", active);
+    btnFullscreen.setAttribute("aria-pressed", String(active));
+    btnFullscreen.title = active ? "전체 화면 나가기" : "전체 화면";
+    btnFullscreen.setAttribute("aria-label", active ? "전체 화면 나가기" : "전체 화면");
+    iconFsEnter.classList.toggle("hidden", active);
+    iconFsExit.classList.toggle("hidden", !active);
+
+    // Reset any hover peek so curl canvas re-measures the new stage size cleanly
+    if (!state.isTurning && state.hoverCurrent > 0) {
+      stopHoverAnimation();
+      renderStaticPage(state.pageIndex);
+    }
+  }
+
+  async function enterFullscreenMode() {
+    applyFullscreenUI(true);
+    const root = document.documentElement;
     try {
-      if (!document.fullscreenElement) {
-        await document.documentElement.requestFullscreen();
-      } else {
-        await document.exitFullscreen();
+      if (!getNativeFullscreenElement()) {
+        if (root.requestFullscreen) {
+          await root.requestFullscreen({ navigationUI: "hide" });
+          state.nativeFullscreenActive = Boolean(getNativeFullscreenElement());
+        } else if (root.webkitRequestFullscreen) {
+          root.webkitRequestFullscreen();
+          state.nativeFullscreenActive = Boolean(getNativeFullscreenElement());
+        }
       }
     } catch {
-      // Fullscreen may not be allowed in embedded contexts.
+      // Native Fullscreen API unavailable (e.g., iOS Safari or embedded webview):
+      // keep CSS immersive fullscreen active seamlessly.
+      state.nativeFullscreenActive = false;
+    }
+  }
+
+  async function exitFullscreenMode() {
+    applyFullscreenUI(false);
+    state.nativeFullscreenActive = false;
+    try {
+      if (document.fullscreenElement && document.exitFullscreen) {
+        await document.exitFullscreen();
+      } else if (document.webkitFullscreenElement && document.webkitExitFullscreen) {
+        document.webkitExitFullscreen();
+      }
+    } catch {
+      // Ignore exit errors if browser already exited native fullscreen.
+    }
+  }
+
+  btnFullscreen.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (state.isFullscreen) {
+      exitFullscreenMode();
+    } else {
+      enterFullscreenMode();
+    }
+  });
+
+  function handleNativeFullscreenChange() {
+    const nativeEl = getNativeFullscreenElement();
+    if (nativeEl) {
+      state.nativeFullscreenActive = true;
+      if (!state.isFullscreen && state.currentStory) {
+        applyFullscreenUI(true);
+      }
+    } else if (state.nativeFullscreenActive) {
+      // User exited native fullscreen via system Escape / OS gesture
+      state.nativeFullscreenActive = false;
+      if (state.isFullscreen) {
+        applyFullscreenUI(false);
+      }
+    }
+  }
+
+  document.addEventListener("fullscreenchange", handleNativeFullscreenChange);
+  document.addEventListener("webkitfullscreenchange", handleNativeFullscreenChange);
+
+  window.addEventListener("resize", () => {
+    if (!state.currentStory) return;
+    if (!state.isTurning && state.hoverCurrent > 0) {
+      stopHoverAnimation();
+      renderStaticPage(state.pageIndex);
     }
   });
 

@@ -19,6 +19,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import unicodedata
 import xml.etree.ElementTree as ET
 import zipfile
 from datetime import datetime, timezone
@@ -361,7 +362,10 @@ def main() -> int:
             for p in input_dir.iterdir()
             if p.is_file() and p.suffix.lower() == ".pptx" and not p.name.startswith("~$")
         ],
-        key=lambda p: p.name.lower(),
+        key=lambda p: (
+            unicodedata.normalize("NFC", p.stem).strip().casefold(),
+            unicodedata.normalize("NFC", p.stem),
+        ),
     )
 
     stories: list[dict] = []

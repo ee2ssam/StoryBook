@@ -40,6 +40,7 @@ If setting up the viewer from scratch (or verifying existing `index.html`, `styl
 
 - **First page (Story Selection / Bookshelf)**:
   - Reads `window.STORYBOOK_MANIFEST` (with `fetch('stories/manifest.json')` fallback).
+  - Sorts stories in Korean alphabetical (**가나다라**) order by `title` (`ko-KR` collation with numeric sorting).
   - Displays each story as a clickable book card with its Slide 1 cover image, title, and total page count.
   - Selecting a story opens the storybook reader at Page 1.
 - **Storybook Reader**:

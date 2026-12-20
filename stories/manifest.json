@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-18T23:31:09.048327+00:00",
+  "generatedAt": "2026-12-20T05:30:14.593968+00:00",
   "sourceFolder": "StoryPPT",
-  "storyCount": 3,
+  "storyCount": 4,
   "stories": [
     {
       "id": "story_18afa85aa0",
@@ -62,6 +62,27 @@
         "stories/story_5589282d8a/page_008.png",
         "stories/story_5589282d8a/page_009.png",
         "stories/story_5589282d8a/page_010.png"
+      ]
+    },
+    {
+      "id": "story_d3851a91f2",
+      "title": "차차차",
+      "sourceFile": "차차차.pptx",
+      "pageCount": 10,
+      "aspectRatio": 1.777778,
+      "mode": "direct-image",
+      "cover": "stories/story_d3851a91f2/page_001.png",
+      "pages": [
+        "stories/story_d3851a91f2/page_001.png",
+        "stories/story_d3851a91f2/page_002.png",
+        "stories/story_d3851a91f2/page_003.png",
+        "stories/story_d3851a91f2/page_004.png",
+        "stories/story_d3851a91f2/page_005.png",
+        "stories/story_d3851a91f2/page_006.png",
+        "stories/story_d3851a91f2/page_007.png",
+        "stories/story_d3851a91f2/page_008.png",
+        "stories/story_d3851a91f2/page_009.png",
+        "stories/story_d3851a91f2/page_010.png"
       ]
     }
   ]

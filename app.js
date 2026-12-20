@@ -68,6 +68,11 @@
     ? window.matchMedia("(pointer: coarse)")
     : { matches: false };
 
+  const koreanTitleCollator = new Intl.Collator("ko-KR", {
+    numeric: true,
+    sensitivity: "base",
+  });
+
   // =========================================================
   // MANIFEST LOADING (supports both file:// and http(s)://)
   // =========================================================
@@ -174,7 +179,10 @@
 
   function renderLibrary() {
     storyGrid.innerHTML = "";
-    const count = state.stories.length;
+    const sortedStories = [...state.stories].sort((a, b) =>
+      koreanTitleCollator.compare((a.title || "").trim(), (b.title || "").trim())
+    );
+    const count = sortedStories.length;
 
     if (count === 0) {
       storyCountPill.textContent = "등록된 이야기 0편";
@@ -185,7 +193,7 @@
     emptyState.classList.add("hidden");
     storyCountPill.textContent = `총 ${count}편의 동화책`;
 
-    state.stories.forEach((story) => {
+    sortedStories.forEach((story) => {
       const card = document.createElement("button");
       card.type = "button";
       card.className = "story-card";

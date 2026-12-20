@@ -647,13 +647,13 @@
     if (isEndingIndex(index, story)) {
       const fragment = endingTemplate.content.cloneNode(true);
       const root = fragment.querySelector(".ending-spread");
-      const coverImg = root.querySelector(".ending-cover-img");
+      const bgImg = root.querySelector(".ending-bg-img");
       const titleEl = root.querySelector(".ending-title");
       const btnLibrary = root.querySelector('[data-action="library"]');
       const btnReplay = root.querySelector('[data-action="replay"]');
 
-      coverImg.src = story.cover;
-      coverImg.alt = `${story.title} 표지`;
+      const lastPageSrc = story.pages[story.pages.length - 1] || story.cover;
+      bgImg.src = lastPageSrc;
       titleEl.textContent = `《${story.title}》`;
 
       if (interactive) {

@@ -550,37 +550,68 @@ body {
 }
 
 /* =========================================================
-   ENDING SPREAD (AFTER LAST SLIDE)
+   ENDING SPREAD (LAST PAGE BACKGROUND + OVERLAY MENU UI)
    ========================================================= */
 
 .ending-spread {
+  position: relative;
   width: 100%;
   height: 100%;
   container-type: size;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: clamp(10px, 3.5%, 44px);
-  background:
-    radial-gradient(circle at 20% 20%, rgba(255, 224, 166, 0.45), transparent 45%),
-    radial-gradient(circle at 82% 80%, rgba(244, 193, 134, 0.35), transparent 45%),
-    linear-gradient(135deg, #fffbf2 0%, #f5e8d0 100%);
+  padding: clamp(10px, 4%, 40px);
+  overflow: hidden;
+  background: #1e1712;
   color: var(--ink-dark);
 }
 
-.ending-inner {
+.ending-bg-img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.ending-bg-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at center,
+    rgba(20, 14, 8, 0.22) 0%,
+    rgba(12, 8, 5, 0.48) 100%
+  );
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
+.ending-inner {
+  position: relative;
+  z-index: 2;
+  width: auto;
+  max-width: min(90%, 540px);
+  max-height: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: clamp(8px, 2.8%, 34px);
-  border-radius: 16px;
-  border: 2px dashed rgba(196, 132, 64, 0.36);
-  background: rgba(255, 253, 248, 0.72);
-  box-shadow: inset 0 0 40px rgba(217, 152, 76, 0.08);
+  padding: clamp(16px, 4.2%, 34px) clamp(20px, 5%, 44px);
+  border-radius: 22px;
+  border: 1.5px solid rgba(255, 250, 240, 0.76);
+  background: rgba(255, 251, 244, 0.84);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow:
+    0 18px 46px rgba(10, 6, 2, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
   overflow: hidden;
 }
 
@@ -590,31 +621,12 @@ body {
   gap: 12px;
   color: #e4972e;
   font-size: clamp(1rem, 1.8vw, 1.35rem);
-  margin-bottom: 10px;
+  margin-bottom: 8px;
   flex-shrink: 0;
 }
 
 .ending-stars .star-big {
   font-size: clamp(1.35rem, 2.4vw, 1.85rem);
-}
-
-.ending-cover-frame {
-  flex-shrink: 0;
-  width: clamp(140px, 24%, 250px);
-  aspect-ratio: 16 / 9;
-  border-radius: 12px;
-  overflow: hidden;
-  border: 3px solid #fff;
-  box-shadow: 0 12px 24px rgba(105, 67, 28, 0.2);
-  margin-bottom: clamp(10px, 2%, 18px);
-  background: #eadcc4;
-}
-
-.ending-cover-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
 }
 
 .ending-kicker {
@@ -628,15 +640,15 @@ body {
 .ending-title {
   margin: 4px 0 6px;
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 3.2vw, 2.4rem);
+  font-size: clamp(1.5rem, 3.2vw, 2.35rem);
   font-weight: 400;
   color: var(--ink-dark);
 }
 
 .ending-desc {
-  margin: 0 0 clamp(14px, 2.6%, 26px);
-  font-size: clamp(0.9rem, 1.45vw, 1.08rem);
-  color: var(--ink-muted);
+  margin: 0 0 clamp(14px, 2.6%, 24px);
+  font-size: clamp(0.9rem, 1.45vw, 1.06rem);
+  color: #4f3e2e;
 }
 
 .ending-buttons {
@@ -666,8 +678,10 @@ body {
 
 /* Compact container rules for mobile portrait & mobile landscape book frames */
 @container (max-height: 360px) {
-  .ending-cover-frame {
-    display: none;
+  .ending-inner {
+    padding: 14px 20px;
+    border-radius: 18px;
+    max-width: 92%;
   }
 
   .ending-stars {
@@ -717,8 +731,9 @@ body {
   }
 
   .ending-inner {
-    padding: 8px 10px;
-    border-radius: 10px;
+    padding: 10px 14px;
+    border-radius: 14px;
+    max-width: 94%;
   }
 
   .ending-stars {
@@ -731,7 +746,7 @@ body {
 
   .ending-title {
     font-size: clamp(1.15rem, 6cqw, 1.45rem);
-    margin: 2px 0 6px;
+    margin: 2px 0 8px;
   }
 
   .ending-desc {

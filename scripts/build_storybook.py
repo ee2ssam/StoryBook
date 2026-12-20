@@ -279,6 +279,7 @@ def process_pptx(pptx_path: Path, output_root: Path) -> dict:
     title = pptx_path.stem
     story_id = make_story_id(title)
     story_dir = output_root / story_id
+    version = hashlib.sha1(pptx_path.read_bytes()).hexdigest()[:8]
 
     if story_dir.exists():
         shutil.rmtree(story_dir)
@@ -301,18 +302,18 @@ def process_pptx(pptx_path: Path, output_root: Path) -> dict:
                 ext = Path(media_path).suffix.lower() or ".png"
                 out_file = story_dir / f"page_{idx:03d}{ext}"
                 out_file.write_bytes(z.read(media_path))
-                pages_rel.append(f"{output_root.name}/{story_id}/{out_file.name}")
+                pages_rel.append(f"{output_root.name}/{story_id}/{out_file.name}?v={version}")
         else:
             # Multi-element slide(s): prefer full slide renderer (PowerPoint COM / LibreOffice).
             rendered = try_render_with_powerpoint_com(pptx_path, story_dir)
             if rendered:
                 mode = "powerpoint-com"
-                pages_rel = [f"{output_root.name}/{story_id}/{p.name}" for p in rendered]
+                pages_rel = [f"{output_root.name}/{story_id}/{p.name}?v={version}" for p in rendered]
             else:
                 rendered = try_render_with_libreoffice(pptx_path, story_dir)
                 if rendered:
                     mode = "libreoffice"
-                    pages_rel = [f"{output_root.name}/{story_id}/{p.name}" for p in rendered]
+                    pages_rel = [f"{output_root.name}/{story_id}/{p.name}?v={version}" for p in rendered]
                 else:
                     mode = "best-effort-image"
                     print(
@@ -327,12 +328,13 @@ def process_pptx(pptx_path: Path, output_root: Path) -> dict:
                         ext = Path(media_path).suffix.lower() or ".png"
                         out_file = story_dir / f"page_{idx:03d}{ext}"
                         out_file.write_bytes(z.read(media_path))
-                        pages_rel.append(f"{output_root.name}/{story_id}/{out_file.name}")
+                        pages_rel.append(f"{output_root.name}/{story_id}/{out_file.name}?v={version}")
 
     return {
         "id": story_id,
         "title": title,
         "sourceFile": pptx_path.name,
+        "version": version,
         "pageCount": len(pages_rel),
         "aspectRatio": aspect_ratio,
         "mode": mode,

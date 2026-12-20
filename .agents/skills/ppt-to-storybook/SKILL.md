@@ -49,7 +49,7 @@ If setting up the viewer from scratch (or verifying existing `index.html`, `styl
   - **Next page controls**: Mouse click anywhere on the book page OR pressing `Space` (`ArrowRight` also supported).
   - **Previous page controls**: Bottom `이전` button, `ArrowLeft` / `Backspace`, or progress dots.
 - **Ending Spread (after the last slide)**:
-  - Turning past the last slide flips into an ending spread inside the book with two actions:
+  - Turning past the last slide displays a translucent menu card overlaid on top of the storybook's **last page** as its full-bleed background, with two actions:
     - **다른 이야기 보러가기**: Returns to the Story Selection page.
     - **다시 보기**: Turns back to Page 1 of the current story.
 

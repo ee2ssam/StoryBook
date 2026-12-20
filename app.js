@@ -652,8 +652,11 @@
       const btnLibrary = root.querySelector('[data-action="library"]');
       const btnReplay = root.querySelector('[data-action="replay"]');
 
-      const lastPageSrc = story.pages[story.pages.length - 1] || story.cover;
-      bgImg.src = lastPageSrc;
+      const endingBgSrc =
+        story.endingBackground ||
+        story.pages[story.pages.length - 1] ||
+        story.cover;
+      bgImg.src = endingBgSrc;
       titleEl.textContent = `《${story.title}》`;
 
       if (interactive) {
@@ -694,6 +697,9 @@
         getCachedImage(story.pages[i]);
       }
     });
+    if (story.endingBackground && index >= story.pages.length - 2) {
+      getCachedImage(story.endingBackground);
+    }
   }
 
   function openStory(story) {

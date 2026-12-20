@@ -330,16 +330,25 @@ def process_pptx(pptx_path: Path, output_root: Path) -> dict:
                         out_file.write_bytes(z.read(media_path))
                         pages_rel.append(f"{output_root.name}/{story_id}/{out_file.name}?v={version}")
 
+    if len(pages_rel) >= 2:
+        story_pages = pages_rel[:-1]
+        ending_bg = pages_rel[-1]
+    else:
+        story_pages = pages_rel
+        ending_bg = pages_rel[0] if pages_rel else ""
+
     return {
         "id": story_id,
         "title": title,
         "sourceFile": pptx_path.name,
         "version": version,
-        "pageCount": len(pages_rel),
+        "pageCount": len(story_pages),
+        "totalSlides": len(pages_rel),
         "aspectRatio": aspect_ratio,
         "mode": mode,
-        "cover": pages_rel[0] if pages_rel else "",
-        "pages": pages_rel,
+        "cover": story_pages[0] if story_pages else "",
+        "endingBackground": ending_bg,
+        "pages": story_pages,
     }
 
 

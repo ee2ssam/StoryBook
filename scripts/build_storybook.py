@@ -99,7 +99,8 @@ def inspect_slide_single_image(
     if texts:
         return None
 
-    # Check for visible vector shapes (ignore empty invisible PowerPoint placeholders).
+    # Check for visible vector shapes (ignore empty invisible PowerPoint placeholders
+    # and completely transparent decorative/designer shapes with noFill + no line + no text).
     visible_shapes = []
     for sp in sroot.findall(".//p:spTree/p:sp", NS):
         sp_texts = [
@@ -107,11 +108,22 @@ def inspect_slide_single_image(
             for el in sp.findall(".//a:t", NS)
             if el.text and el.text.strip()
         ]
+        if sp_texts:
+            visible_shapes.append(sp)
+            continue
         sp_pr = sp.find("p:spPr", NS)
         has_visual_pr = sp_pr is not None and len(list(sp_pr)) > 0
         is_placeholder = sp.find(".//p:nvPr/p:ph", NS) is not None
-        if sp_texts or has_visual_pr or not is_placeholder:
-            visible_shapes.append(sp)
+        if is_placeholder and not has_visual_pr:
+            continue
+        if sp_pr is not None:
+            has_no_fill = sp_pr.find("a:noFill", NS) is not None
+            ln = sp_pr.find("a:ln", NS)
+            has_no_line = ln is None or ln.find("a:noFill", NS) is not None
+            has_effect = sp_pr.find("a:effectLst", NS) is not None
+            if has_no_fill and has_no_line and not has_effect:
+                continue
+        visible_shapes.append(sp)
     if visible_shapes:
         return None
 

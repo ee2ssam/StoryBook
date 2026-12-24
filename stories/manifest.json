@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-20T05:53:20.949417+00:00",
+  "generatedAt": "2026-12-24T12:47:50.852122+00:00",
   "sourceFolder": "StoryPPT",
-  "storyCount": 4,
+  "storyCount": 5,
   "stories": [
     {
       "id": "story_18afa85aa0",
@@ -68,6 +68,28 @@
         "stories/story_5589282d8a/page_007.png?v=5f59c69f",
         "stories/story_5589282d8a/page_008.png?v=5f59c69f",
         "stories/story_5589282d8a/page_009.png?v=5f59c69f"
+      ]
+    },
+    {
+      "id": "story_375c1436c3",
+      "title": "엄마",
+      "sourceFile": "엄마.pptx",
+      "version": "550b4ae7",
+      "pageCount": 8,
+      "totalSlides": 9,
+      "aspectRatio": 1.777778,
+      "mode": "direct-image",
+      "cover": "stories/story_375c1436c3/page_001.png?v=550b4ae7",
+      "endingBackground": "stories/story_375c1436c3/page_009.png?v=550b4ae7",
+      "pages": [
+        "stories/story_375c1436c3/page_001.png?v=550b4ae7",
+        "stories/story_375c1436c3/page_002.png?v=550b4ae7",
+        "stories/story_375c1436c3/page_003.png?v=550b4ae7",
+        "stories/story_375c1436c3/page_004.png?v=550b4ae7",
+        "stories/story_375c1436c3/page_005.png?v=550b4ae7",
+        "stories/story_375c1436c3/page_006.png?v=550b4ae7",
+        "stories/story_375c1436c3/page_007.png?v=550b4ae7",
+        "stories/story_375c1436c3/page_008.png?v=550b4ae7"
       ]
     },
     {

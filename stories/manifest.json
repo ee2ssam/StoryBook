@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-25T04:50:43.143050+00:00",
+  "generatedAt": "2026-12-25T09:18:43.208253+00:00",
   "sourceFolder": "StoryPPT",
-  "storyCount": 6,
+  "storyCount": 7,
   "stories": [
     {
       "id": "story_18afa85aa0",
@@ -114,6 +114,27 @@
         "stories/story_375c1436c3/page_006.png?v=550b4ae7",
         "stories/story_375c1436c3/page_007.png?v=550b4ae7",
         "stories/story_375c1436c3/page_008.png?v=550b4ae7"
+      ]
+    },
+    {
+      "id": "story_73c2231ee9",
+      "title": "이랴이랴",
+      "sourceFile": "이랴이랴.pptx",
+      "version": "becd0ae7",
+      "pageCount": 7,
+      "totalSlides": 8,
+      "aspectRatio": 1.777778,
+      "mode": "direct-image",
+      "cover": "stories/story_73c2231ee9/page_001.png?v=becd0ae7",
+      "endingBackground": "stories/story_73c2231ee9/page_008.png?v=becd0ae7",
+      "pages": [
+        "stories/story_73c2231ee9/page_001.png?v=becd0ae7",
+        "stories/story_73c2231ee9/page_002.png?v=becd0ae7",
+        "stories/story_73c2231ee9/page_003.png?v=becd0ae7",
+        "stories/story_73c2231ee9/page_004.png?v=becd0ae7",
+        "stories/story_73c2231ee9/page_005.png?v=becd0ae7",
+        "stories/story_73c2231ee9/page_006.png?v=becd0ae7",
+        "stories/story_73c2231ee9/page_007.png?v=becd0ae7"
       ]
     },
     {

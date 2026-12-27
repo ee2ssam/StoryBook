@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-26T09:32:18.034389+00:00",
+  "generatedAt": "2026-12-27T06:32:39.560033+00:00",
   "sourceFolder": "StoryPPT",
-  "storyCount": 8,
+  "storyCount": 9,
   "stories": [
     {
       "id": "story_18afa85aa0",
@@ -181,6 +181,32 @@
         "stories/story_d3851a91f2/page_007.png?v=e16ef546",
         "stories/story_d3851a91f2/page_008.png?v=e16ef546",
         "stories/story_d3851a91f2/page_009.png?v=e16ef546"
+      ]
+    },
+    {
+      "id": "story_9e788bb3af",
+      "title": "탐험이야기",
+      "sourceFile": "탐험이야기.pptx",
+      "version": "61e94b43",
+      "pageCount": 12,
+      "totalSlides": 13,
+      "aspectRatio": 1.777778,
+      "mode": "direct-image",
+      "cover": "stories/story_9e788bb3af/page_001.png?v=61e94b43",
+      "endingBackground": "stories/story_9e788bb3af/page_013.png?v=61e94b43",
+      "pages": [
+        "stories/story_9e788bb3af/page_001.png?v=61e94b43",
+        "stories/story_9e788bb3af/page_002.png?v=61e94b43",
+        "stories/story_9e788bb3af/page_003.png?v=61e94b43",
+        "stories/story_9e788bb3af/page_004.png?v=61e94b43",
+        "stories/story_9e788bb3af/page_005.png?v=61e94b43",
+        "stories/story_9e788bb3af/page_006.png?v=61e94b43",
+        "stories/story_9e788bb3af/page_007.png?v=61e94b43",
+        "stories/story_9e788bb3af/page_008.png?v=61e94b43",
+        "stories/story_9e788bb3af/page_009.png?v=61e94b43",
+        "stories/story_9e788bb3af/page_010.png?v=61e94b43",
+        "stories/story_9e788bb3af/page_011.png?v=61e94b43",
+        "stories/story_9e788bb3af/page_012.png?v=61e94b43"
       ]
     }
   ]

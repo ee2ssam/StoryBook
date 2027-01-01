@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-27T06:32:39.560033+00:00",
+  "generatedAt": "2027-01-01T02:21:57.269762+00:00",
   "sourceFolder": "StoryPPT",
-  "storyCount": 9,
+  "storyCount": 10,
   "stories": [
     {
       "id": "story_18afa85aa0",
@@ -69,6 +69,30 @@
         "stories/story_695100abe2/page_008.png?v=b422250d",
         "stories/story_695100abe2/page_009.png?v=b422250d",
         "stories/story_695100abe2/page_010.png?v=b422250d"
+      ]
+    },
+    {
+      "id": "story_ae766450ca",
+      "title": "멋진빗자루",
+      "sourceFile": "멋진빗자루.pptx",
+      "version": "a228ea47",
+      "pageCount": 10,
+      "totalSlides": 11,
+      "aspectRatio": 1.777778,
+      "mode": "direct-image",
+      "cover": "stories/story_ae766450ca/page_001.png?v=a228ea47",
+      "endingBackground": "stories/story_ae766450ca/page_011.png?v=a228ea47",
+      "pages": [
+        "stories/story_ae766450ca/page_001.png?v=a228ea47",
+        "stories/story_ae766450ca/page_002.png?v=a228ea47",
+        "stories/story_ae766450ca/page_003.png?v=a228ea47",
+        "stories/story_ae766450ca/page_004.png?v=a228ea47",
+        "stories/story_ae766450ca/page_005.png?v=a228ea47",
+        "stories/story_ae766450ca/page_006.png?v=a228ea47",
+        "stories/story_ae766450ca/page_007.png?v=a228ea47",
+        "stories/story_ae766450ca/page_008.png?v=a228ea47",
+        "stories/story_ae766450ca/page_009.png?v=a228ea47",
+        "stories/story_ae766450ca/page_010.png?v=a228ea47"
       ]
     },
     {
